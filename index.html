@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arkesh Jeeva-Rupan — Software Developer, Geospatial AI &amp; Computer Vision</title>
+<meta name="claude:search" content="A personal portfolio website for a computer science co-op student focused on geospatial AI and computer vision. It has a dark hero with a photo framed by a detection-style bounding box, stats, work experience, filterable project cards, a hackathon list, skills, education and contact links. Similar to a developer portfolio or online résumé.">
+<meta name="description" content="Arkesh (AJ) Jeeva-Rupan — Computer Science (Co-op) student at the University of Guelph building geospatial AI, computer vision and data pipelines. Two co-op terms at the City of Ottawa. Open to co-op and internship roles.">
+<meta property="og:title" content="Arkesh Jeeva-Rupan — Geospatial AI &amp; Computer Vision">
+<meta property="og:description" content="CS (Co-op) at Guelph · 4.0 GPA · Two co-op terms building computer vision and geospatial pipelines at the City of Ottawa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arkeshj.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Arkesh Jeeva-Rupan","alternateName":"AJ","url":"https://arkeshj.github.io/","email":"mailto:arkesh.rupan@gmail.com","jobTitle":"Geospatial AI Developer (Co-op)","alumniOf":{"@type":"CollegeOrUniversity","name":"University of Guelph"},"sameAs":["https://www.linkedin.com/in/arkesh-rupan/","https://github.com/ArkeshJ"],"knowsAbout":["Computer Vision","Machine Learning","GIS","LiDAR","Python","Geospatial Data Engineering"]}
+</script>
+<style>
+  :root{
+    --ink:#0F2027; --ink2:#1B3540; --paper:#EEF2EF; --paper2:#E3E9E4; --white:#FBFCFA;
+    --teal:#2F6E64; --teal-d:#1E4B44; --flag:#E07B39; --flag-soft:#F7E0CF; --line:#C7D0C9; --slate:#54655F;
+    --display:'Space Grotesk',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spacing:-0.015em;margin:0 0 .4em}
+  :focus-visible{outline:2px solid var(--flag);outline-offset:3px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  @media (max-width:600px){.wrap{padding:0 18px}}
+  .kicker{font-family:var(--mono);font-size:12.5px;color:var(--teal);display:block;margin-bottom:10px}
+  section{padding:96px 0;border-bottom:1px solid var(--line)}
+  @media (max-width:600px){section{padding:68px 0}}
+  section h2{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+  .lead{font-size:1.08rem;color:var(--ink2);max-width:64ch}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;text-decoration:none;padding:12px 18px;border:1px solid currentColor;min-height:44px;transition:background .2s,color .2s}
+  .btn.solid{background:var(--flag);border-color:var(--flag);color:var(--ink);font-weight:500}
+  .btn.solid:hover{background:#F08D4C}
+  .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<style>
+  .nav{position:sticky;top:0;z-index:50;background:rgba(15,32,39,.92);backdrop-filter:blur(8px);color:var(--paper);border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{font-family:var(--display);font-weight:600;text-decoration:none;font-size:1.05rem;white-space:nowrap}
+  .brand b{color:var(--flag);font-weight:600}
+  .nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+  .nav ul a{display:block;font-family:var(--mono);font-size:12.5px;text-decoration:none;color:#B9C9C3;padding:8px 10px;white-space:nowrap}
+  .nav ul a:hover{color:var(--white)}
+  .nav .cta{font-family:var(--mono);font-size:12.5px;text-decoration:none;color:var(--ink);background:var(--flag);padding:8px 12px;white-space:nowrap}
+  @media (max-width:860px){.nav ul{display:none}}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Arkesh <b>Jeeva-Rupan</b></a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#hackathons">Hackathons</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="cta" href="Arkesh_Jeeva-Rupan_Resume.pdf">Résumé ↓</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<style>
+  .hero{position:relative;background:var(--ink);color:var(--paper);overflow:hidden;border-bottom:none;padding:0}
+  .hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center;min-height:min(88vh,760px);padding-top:56px;padding-bottom:56px}
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:64px;min-height:0;padding-top:44px}.det{width:min(100% - 24px,340px)}}
+  .avail{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:#CFE0D9;border:1px solid rgba(255,255,255,.2);padding:6px 11px;margin-bottom:22px}
+  .avail i{width:8px;height:8px;border-radius:50%;background:#5BD39A;box-shadow:0 0 0 0 rgba(91,211,154,.6);animation:ping 2s infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(91,211,154,.55)}70%{box-shadow:0 0 0 9px rgba(91,211,154,0)}100%{box-shadow:0 0 0 0 rgba(91,211,154,0)}}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);color:var(--white);margin-bottom:.25em}
+  .hero .role{font-family:var(--display);font-size:clamp(1.15rem,2.2vw,1.5rem);color:var(--flag);margin:0 0 18px;font-weight:500}
+  .hero .pitch{font-size:1.08rem;color:#D3DFDA;max-width:56ch;margin:0 0 28px}
+  .hero .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .hero .btn:not(.solid){color:#E3ECE8;border-color:rgba(255,255,255,.3)}
+  .hero .btn:not(.solid):hover{background:rgba(255,255,255,.08)}
+  /* photo with detection box */
+  .det{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:4/5}
+  .det .photo{position:absolute;inset:0;background:linear-gradient(160deg,#24434D,#16303A);overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .det .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .det .mono{font-family:var(--display);font-weight:600;font-size:6rem;color:#3F6A73;letter-spacing:-0.04em}
+  .det .box{position:absolute;inset:-12px;border:2px solid var(--flag);pointer-events:none}
+  .det .box::before,.det .box::after{content:"";position:absolute;width:18px;height:18px;border:3px solid var(--flag)}
+  .det .box::before{top:-6px;left:-6px;border-right:none;border-bottom:none}
+  .det .box::after{bottom:-6px;right:-6px;border-left:none;border-top:none}
+  .det .tag{position:absolute;top:-38px;left:-12px;background:var(--flag);color:var(--ink);font-family:var(--mono);font-size:12.5px;padding:5px 10px;font-weight:500;white-space:nowrap}
+  .det .coords{position:absolute;bottom:-38px;right:-12px;font-family:var(--mono);font-size:11px;color:#8FA9A1}
+  .stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.1)}
+  .stats div{padding:22px 24px;border-right:1px solid rgba(255,255,255,.1)}
+  .stats div:last-child{border-right:none}
+  .stats b{display:block;font-family:var(--display);font-size:clamp(1.6rem,3vw,2.2rem);color:var(--white);font-weight:600}
+  .stats span{font-size:13px;color:#9FB3AC}
+  @media (max-width:700px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:none}.stats div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}}
+</style>
+<header class="hero" id="top">
+  <canvas id="cloud" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="avail"><i></i>Open to co-op &amp; internship roles · 2027</span>
+      <h1>Arkesh<br><span style="white-space:nowrap">Jeeva‑Rupan</span></h1>
+      <p class="role">Geospatial AI · Computer Vision · Software</p>
+      <p class="pitch">I'm a Computer Science (Co-op) student at the University of Guelph with a 4.0 GPA. Over two co-op terms at the City of Ottawa I've trained detection models on street-level imagery, verified them against LiDAR, and built the pipelines that turn decades-old city data into usable GIS.</p>
+      <div class="btns">
+        <a class="btn solid" href="Arkesh_Jeeva-Rupan_Resume.pdf">
+          <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download résumé</a>
+        <a class="btn" href="mailto:arkesh.rupan@gmail.com">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/arkesh-rupan/">LinkedIn</a>
+        <a class="btn" href="https://github.com/ArkeshJ">GitHub</a>
+      </div>
+    </div>
+    <figure class="det" style="margin:0">
+      <div class="photo">
+        <img src="images/profile.jpg" alt="Portrait of Arkesh Jeeva-Rupan" onerror="this.remove()">
+        <span class="mono" aria-hidden="true">AJ</span>
+      </div>
+      <div class="box"></div>
+      <span class="tag">developer · 0.99</span>
+      <span class="coords">45.4215° N, 75.6972° W</span>
+    </figure>
+  </div>
+  <div class="wrap" style="padding:0">
+    <div class="stats">
+      <div><b>4.0</b><span>GPA · Dean's List</span></div>
+      <div><b>2</b><span>Co-op terms, City of Ottawa</span></div>
+      <div><b>89%</b><span>Best detection mAP50</span></div>
+      <div><b>7</b><span>Hackathons · 4 awards</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ EXPERIENCE ============ -->
+<style>
+  .jobs{margin-top:40px;display:grid;gap:22px}
+  .job{display:grid;grid-template-columns:220px 1fr;gap:32px;background:var(--white);border:1px solid var(--line);padding:30px}
+  @media (max-width:760px){.job{grid-template-columns:1fr;gap:12px;padding:22px}}
+  .job .when{font-family:var(--mono);font-size:12.5px;color:var(--slate)}
+  .job .when b{display:block;font-family:var(--display);font-size:1rem;color:var(--ink);font-weight:600;margin-bottom:4px}
+  .job .badge{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:11px;background:var(--flag-soft);color:#8A3F12;padding:3px 8px}
+  .job h3{font-size:1.35rem;margin-bottom:4px}
+  .job .org{color:var(--teal-d);font-weight:500;margin:0 0 14px}
+  .job ul{margin:0 0 18px;padding-left:18px}
+  .job li{margin-bottom:8px;color:var(--ink2)}
+  .job li strong{color:var(--ink);font-weight:600}
+  .job .report{font-family:var(--mono);font-size:12.5px;color:var(--teal-d);text-decoration:none;border-bottom:1px solid var(--teal)}
+  .job .report:hover{color:var(--flag);border-color:var(--flag)}
+</style>
+<section id="experience">
+  <div class="wrap">
+    <span class="kicker">01 / Experience</span>
+    <h2>Two terms, one city, real infrastructure</h2>
+    <p class="lead">The City of Ottawa brought me back for a second term in a more technical role. Each term has a full report with the details.</p>
+    <div class="jobs">
+      <article class="job">
+        <div class="when"><b>Sept – Dec 2026</b>Ottawa, ON<br><span class="badge">Return offer</span></div>
+        <div>
+          <h3>Geospatial AI Developer (Co-op)</h3>
+          <p class="org">City of Ottawa — Geospatial Analytics, Technology &amp; Solutions (GATS)</p>
+          <ul>
+            <li>Extended street-level asset detection to <strong>6 traffic signal classes (78% mAP50)</strong>; proposed a SAM3 + classifier design to scale to 30 classes and ran training sessions for the Traffic team.</li>
+            <li>Prototyped <strong>LiDAR verification</strong> of detected signs by fitting known-dimension polygons to point clouds; approved for extension to 3D pole models.</li>
+            <li>Building a Python/geopandas pipeline migrating the legacy streetlight inventory (<strong>11 MicroStation DGN files</strong>) into an authoritative spatial database.</li>
+            <li>Built LiDAR geometric filters (cylinder fit, stem gap) removing pole and hedge false positives for individual tree segmentation; <strong>10/10 on synthetic tests</strong>.</li>
+          </ul>
+          <a class="report" href="https://arkeshj.github.io/fall2026-coop-report/">Read the Fall 2026 work term report →</a>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when"><b>May – Aug 2026</b>Ottawa, ON</div>
+        <div>
+          <h3>GIS Assistant (Co-op)</h3>
+          <p class="org">City of Ottawa — Planning, Development &amp; Building Services</p>
+          <ul>
+            <li>Trained <strong>3 YOLOv11 models</strong> (poles, signs, lights) on panoramic imagery (mAP50 89 / 81 / 84%); SAHI tiled inference lifted small-sign recall <strong>58% → 79%</strong>.</li>
+            <li>Built a georeferenced Data Matrix barcode pipeline (rasterio, geopandas) producing verified GeoTIFFs after GeoPDF failed at sub-metre accuracy.</li>
+            <li>Wrote a <strong>75-test pytest suite</strong> and technical reference for the Mobile Imagery Processor, a Python asset-mapping app.</li>
+            <li>Designed an intake linking sewer CCTV videos to <strong>~80k pipe assets</strong> for the GraniteNet migration (96% asset ID match).</li>
+          </ul>
+          <a class="report" href="https://arkeshj.github.io/summer2026-coop-report/">Read the Summer 2026 work term report →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<style>
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 26px}
+  .filters button{font-family:var(--mono);font-size:12.5px;padding:9px 14px;min-height:40px;background:var(--white);border:1px solid var(--line);color:var(--ink2);cursor:pointer}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  @media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,32,39,.08)}
+  .card.hide{display:none}
+  .card .metric{background:var(--ink);color:var(--white);padding:20px 20px 16px;position:relative}
+  .card .metric b{display:block;font-family:var(--display);font-size:2.1rem;font-weight:600;line-height:1}
+  .card .metric span{font-family:var(--mono);font-size:11.5px;color:#9FB3AC}
+  .card .metric em{position:absolute;top:14px;right:14px;font-style:normal;font-family:var(--mono);font-size:10.5px;padding:3px 7px;border:1px solid rgba(255,255,255,.25);color:#CFE0D9}
+  .card.feat .metric{background:var(--teal-d)}
+  .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-size:1.12rem;margin-bottom:6px}
+  .card p{font-size:.95rem;color:var(--ink2);margin:0 0 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .chips span{font-family:var(--mono);font-size:11px;color:var(--slate);border:1px solid var(--line);padding:3px 8px}
+  .card.wide{grid-column:span 2;display:grid;grid-template-columns:1.1fr 1fr}
+  .card.wide img{width:100%;height:100%;object-fit:cover;display:block;min-height:220px}
+  @media (max-width:600px){.card.wide{grid-column:span 1;grid-template-columns:1fr}}
+</style>
+<section id="projects">
+  <div class="wrap">
+    <span class="kicker">02 / Projects</span>
+    <h2>Things I've built</h2>
+    <p class="lead">Production work for a city and personal projects, each with the result that mattered.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="cv" aria-pressed="false">Computer vision</button>
+      <button type="button" data-f="geo" aria-pressed="false">Geospatial</button>
+      <button type="button" data-f="ml" aria-pressed="false">Machine learning</button>
+      <button type="button" data-f="sys" aria-pressed="false">Systems &amp; tooling</button>
+    </div>
+    <div class="grid" id="pgrid">
+      <article class="card feat wide" data-t="cv geo">
+        <div>
+          <div class="metric"><em>City of Ottawa</em><b>89%</b><span>mAP50 · YOLOv11 pole detection</span></div>
+          <div class="body">
+            <h3>Street-level asset detection</h3>
+            <p>A YOLO pipeline that finds poles, signs, lights and 6 classes of traffic signal in panoramic street imagery. SAHI tiled inference lifted small-sign recall from 58% to 79%, and a SAM3 + classifier design is proposed to scale it to 30 classes.</p>
+            <div class="chips"><span>YOLOv11</span><span>SAHI</span><span>SAM3</span><span>Roboflow</span><span>PyTorch</span></div>
+          </div>
+        </div>
+        <img src="images/cv-panorama.jpg" alt="Panoramic street image with detected traffic-signal assets outlined and labelled" loading="lazy">
+      </article>
+      <article class="card feat" data-t="geo cv">
+        <div class="metric"><em>City of Ottawa</em><b>3D</b><span>Approved for 3D pole models</span></div>
+        <div class="body">
+          <h3>LiDAR sign verification</h3>
+          <p>Checks what the vision model sees against geometry: fits known-dimension sign polygons to LiDAR point clouds to confirm location and orientation.</p>
+          <div class="chips"><span>LiDAR</span><span>Point clouds</span><span>Geometry</span><span>Python</span></div>
+        </div>
+      </article>
+      <article class="card feat" data-t="geo sys">
+        <div class="metric"><em>City of Ottawa</em><b>11</b><span>Legacy DGN files migrated</span></div>
+        <div class="body">
+          <h3>Streetlight CAD → GIS pipeline</h3>
+          <p>A Python ETL pipeline that turns the City's legacy MicroStation streetlight drawings into an authoritative spatial database, with assets, ducts and symbols linked.</p>
+          <div class="chips"><span>geopandas</span><span>ETL</span><span>MicroStation</span><span>GeoPackage</span></div>
+        </div>
+      </article>
+      <article class="card feat" data-t="geo sys">
+        <div class="metric"><em>City of Ottawa</em><b>96%</b><span>Asset ID match · ~80k pipes</span></div>
+        <div class="body">
+          <h3>Sewer CCTV → pipe asset intake</h3>
+          <p>Linked sewer inspection videos to the City's pipe network for the move to GraniteNet inspection software.</p>
+          <div class="chips"><span>Data integration</span><span>Schema design</span><span>GIS</span></div>
+        </div>
+      </article>
+      <article class="card feat" data-t="geo sys">
+        <div class="metric"><em>City of Ottawa</em><b>&lt;1 m</b><span>Sub-metre georeferencing</span></div>
+        <div class="body">
+          <h3>Georeferenced barcode pipeline</h3>
+          <p>Generates Data Matrix barcodes as verified GeoTIFFs for City properties, after GeoPDF couldn't hold sub-metre accuracy.</p>
+          <div class="chips"><span>rasterio</span><span>geopandas</span><span>pylibdmtx</span></div>
+        </div>
+      </article>
+      <article class="card" data-t="cv ml">
+        <div class="metric"><em>Personal</em><b>94%</b><span>Accuracy · 10 classes · 30 FPS</span></div>
+        <div class="body">
+          <h3>Sign language detection</h3>
+          <p>A real-time gesture classifier trained on about 5,000 images, running at 30 FPS on a laptop.</p>
+          <div class="chips"><span>Python</span><span>TensorFlow</span><span>OpenCV</span></div>
+        </div>
+      </article>
+      <article class="card" data-t="ml">
+        <div class="metric"><em>Personal</em><b>97.2%</b><span>Accuracy · 5-fold CV · vs 92.1% baseline</span></div>
+        <div class="body">
+          <h3>Breast cancer prediction</h3>
+          <p>Tumour classification on the Wisconsin dataset (569 samples) with statistical learning methods in R.</p>
+          <div class="chips"><span>R</span><span>Statistical learning</span><span>Cross-validation</span></div>
+        </div>
+      </article>
+      <article class="card" data-t="sys">
+        <div class="metric"><em>Personal</em><b>2,000</b><span>Particles at 60 FPS</span></div>
+        <div class="body">
+          <h3>Verlet physics engine</h3>
+          <p>A real-time 2D physics engine with constraints and collisions, written in C++.</p>
+          <div class="chips"><span>C++</span><span>SFML</span><span>CMake</span><span>vcpkg</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HACKATHONS ============ -->
+<style>
+  #hackathons{background:var(--ink);color:var(--paper);border-bottom:none}
+  #hackathons .kicker{color:var(--flag)}
+  #hackathons .lead{color:#C9D6D1}
+  .hk{margin-top:36px;border-top:1px solid rgba(255,255,255,.12)}
+  .hk-row{display:grid;grid-template-columns:170px 1fr 150px;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  @media (max-width:700px){.hk-row{grid-template-columns:1fr;gap:4px}}
+  .hk-row .ev{font-family:var(--display);font-weight:600;color:var(--white)}
+  .hk-row .ev small{display:block;font-family:var(--mono);font-weight:400;font-size:11.5px;color:#8FA9A1}
+  .hk-row p{margin:0;color:#C9D6D1;font-size:.97rem}
+  .hk-row .aw{justify-self:end;font-family:var(--mono);font-size:12px;padding:5px 10px;border:1px solid rgba(255,255,255,.2);color:#9FB3AC;white-space:nowrap}
+  .hk-row .aw.win{background:var(--flag);border-color:var(--flag);color:var(--ink);font-weight:500}
+  @media (max-width:700px){.hk-row .aw{justify-self:start;margin-top:6px}}
+</style>
+<section id="hackathons">
+  <div class="wrap">
+    <span class="kicker">03 / Hackathons</span>
+    <h2>Seven hackathons, four awards</h2>
+    <p class="lead">Weekend builds across hardware, computer vision, cloud and the web.</p>
+    <div class="hk">
+      <div class="hk-row"><div class="ev">Hack the Hill<small>2026</small></div><p><strong>BioReact-Pi</strong>: a Raspberry Pi bioreactor monitor.</p><span class="aw win">2nd Place</span></div>
+      <div class="hk-row"><div class="ev">uOttaHack<small>2026</small></div><p>Automated street-asset computer vision pipeline.</p><span class="aw win">Best AI Hack</span></div>
+      <div class="hk-row"><div class="ev">Hack the North<small>2025</small></div><p>Real-time ASL gesture translator in TensorFlow.</p><span class="aw win">Top 10</span></div>
+      <div class="hk-row"><div class="ev">HackTO<small>2025</small></div><p>Multi-cloud cost anomaly detector.</p><span class="aw win">Top 5</span></div>
+      <div class="hk-row"><div class="ev">GDSC Hacks<small>2025</small></div><p>WebRTC collaborative code editor (React, Firebase).</p><span class="aw">Shipped</span></div>
+      <div class="hk-row"><div class="ev">JAMHacks<small>2024</small></div><p>Real-time misinformation classifier, 92% F1-score.</p><span class="aw">Shipped</span></div>
+      <div class="hk-row"><div class="ev">NASA Space Apps<small>Challenge</small></div><p>Satellite imagery deforestation tracker.</p><span class="aw">Shipped</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<style>
+  .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+  @media (max-width:900px){.skills{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.skills{grid-template-columns:1fr}}
+  .skills div{background:var(--white);padding:24px 22px}
+  .skills h3{font-size:1rem;margin-bottom:14px;color:var(--teal-d)}
+  .skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .skills li{font-family:var(--mono);font-size:12px;padding:5px 9px;background:var(--paper);border:1px solid var(--line)}
+</style>
+<section id="skills">
+  <div class="wrap">
+    <span class="kicker">04 / Skills</span>
+    <h2>Toolbox</h2>
+    <div class="skills">
+      <div><h3>Languages</h3><ul><li>Python</li><li>Java</li><li>C++</li><li>C</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>R</li><li>Rust</li></ul></div>
+      <div><h3>ML &amp; computer vision</h3><ul><li>PyTorch</li><li>TensorFlow</li><li>YOLO</li><li>SAHI</li><li>SAM</li><li>OpenCV</li><li>Pandas</li><li>NumPy</li><li>LLM / RAG</li></ul></div>
+      <div><h3>Geospatial</h3><ul><li>ArcGIS Pro</li><li>ArcGIS Online</li><li>QGIS</li><li>vGIS</li><li>geopandas</li><li>rasterio</li><li>PostgreSQL</li><li>LiDAR point clouds</li></ul></div>
+      <div><h3>Web &amp; tools</h3><ul><li>React</li><li>Node.js</li><li>Flask</li><li>FastAPI</li><li>REST APIs</li><li>Docker</li><li>AWS</li><li>CI/CD</li><li>Git</li><li>Linux</li><li>Conda</li><li>Power BI</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION / CERTS / LEADERSHIP ============ -->
+<style>
+  .edu{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:36px}
+  @media (max-width:860px){.edu{grid-template-columns:1fr}}
+  .panel{background:var(--white);border:1px solid var(--line);padding:28px}
+  .panel h3{font-size:1.25rem;margin-bottom:4px}
+  .panel .sub{color:var(--teal-d);font-weight:500;margin:0 0 4px}
+  .panel .dates{font-family:var(--mono);font-size:12px;color:var(--slate);margin:0 0 16px}
+  .gpa{display:flex;gap:22px;flex-wrap:wrap;margin:6px 0 16px}
+  .gpa div b{display:block;font-family:var(--display);font-size:2rem;color:var(--ink);line-height:1.1}
+  .gpa div span{font-size:13px;color:var(--slate)}
+  .list{list-style:none;margin:0;padding:0}
+  .list li{padding:12px 0;border-top:1px solid var(--paper2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .list li:first-child{border-top:none;padding-top:0}
+  .list li b{font-weight:600}
+  .list li span{font-family:var(--mono);font-size:12px;color:var(--slate)}
+  .lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+  @media (max-width:860px){.lead-grid{grid-template-columns:1fr}}
+  .lead-card{border-left:3px solid var(--flag);background:var(--white);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 26px}
+  .lead-card .k{font-family:var(--mono);font-size:12px;color:var(--slate)}
+  .lead-card h3{font-size:1.15rem;margin:4px 0 8px}
+  .lead-card p{margin:0;color:var(--ink2)}
+  .clubs{margin-top:22px;font-size:.95rem;color:var(--slate)}
+  .clubs b{color:var(--ink)}
+</style>
+<section id="education">
+  <div class="wrap">
+    <span class="kicker">05 / Education &amp; leadership</span>
+    <h2>School, certifications, community</h2>
+    <div class="edu">
+      <div class="panel">
+        <h3>Bachelor of Computing, Computer Science (Co-op)</h3>
+        <p class="sub">University of Guelph · Guelph, ON</p>
+        <p class="dates">Sept 2024 – Expected 2029</p>
+        <div class="gpa">
+          <div><b>4.0</b><span>GPA</span></div>
+          <div><b>Dean's List</b><span>Academic Excellence Scholarship</span></div>
+        </div>
+        <p style="margin:0;color:var(--ink2)">Area of emphasis: <strong>Artificial Intelligence &amp; Machine Learning</strong></p>
+      </div>
+      <div class="panel">
+        <h3>Certifications</h3>
+        <p class="dates">&nbsp;</p>
+        <ul class="list">
+          <li><b>Machine Learning</b><span>HarvardX</span></li>
+          <li><b>AWS Cloud Practitioner</b><span>Amazon Web Services</span></li>
+          <li><b>Advanced RPAS Pilot Certificate</b><span>Drone operations</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lead-grid">
+      <div class="lead-card"><span class="k">Sept 2025 – Present</span><h3>Workshop Lead, Cyber Club</h3><p>Ran 6 security workshops and organized a capture-the-flag competition for 80 students.</p></div>
+      <div class="lead-card"><span class="k">2025</span><h3>Organizer, Hack the Hill '25</h3><p>Ran logistics and judging for a hackathon of 200+ participants.</p></div>
+    </div>
+    <p class="clubs"><b>Clubs:</b> GDSC · AI Club · Cyber Club · Aerospace Club · F1 Club</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+  #contact{background:var(--flag);border-bottom:none}
+  #contact .kicker{color:var(--ink)}
+  #contact h2{font-size:clamp(2.2rem,5vw,3.6rem);max-width:16ch}
+  #contact p{font-size:1.1rem;max-width:58ch;margin:0 0 28px}
+  .c-row{display:flex;flex-wrap:wrap;gap:10px}
+  #contact .btn{color:var(--ink);border-color:var(--ink)}
+  #contact .btn:hover{background:var(--ink);color:var(--flag)}
+  #contact .btn.dark{background:var(--ink);color:var(--white)}
+  .email-line{font-family:var(--mono);font-size:14px;margin-top:22px}
+  footer{background:var(--ink);color:#8FA9A1;font-family:var(--mono);font-size:12px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:26px;padding-bottom:26px}
+</style>
+<section id="contact">
+  <div class="wrap">
+    <span class="kicker">06 / Contact</span>
+    <h2>Let's build something useful.</h2>
+    <p>I'm looking for co-op and internship roles in machine learning, computer vision, geospatial or software engineering. The fastest way to reach me is email.</p>
+    <div class="c-row">
+      <a class="btn dark" href="mailto:arkesh.rupan@gmail.com">arkesh.rupan@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/arkesh-rupan/">LinkedIn</a>
+      <a class="btn" href="https://github.com/ArkeshJ">GitHub</a>
+      <a class="btn" href="Arkesh_Jeeva-Rupan_Resume.pdf">Résumé (PDF)</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Arkesh Jeeva-Rupan</span><span>Guelph · Ottawa, ON</span></div></footer>
+
+<script>
+{
+  /* project filters */
+  const btns=[...document.querySelectorAll('.filters button')], cards=[...document.querySelectorAll('#pgrid .card')];
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));
+    const f=b.dataset.f;
+    cards.forEach(c=>c.classList.toggle('hide', f!=='all' && !c.dataset.t.split(' ').includes(f)));
+  }));
+
+  /* hero: drifting LiDAR-style point cloud with a scan line */
+  const cv=document.getElementById('cloud'), ctx=cv.getContext('2d');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,pts=[],t=0;
+  const size=()=>{
+    const r=cv.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
+    W=r.width; H=r.height; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
+    pts=[]; const n=Math.round(W*H/2600);
+    for(let i=0;i<n;i++){ const x=Math.random()*W, y=Math.random()*H; pts.push({x,y,z:Math.random(),p:Math.random()*6.28}); }
+  };
+  const draw=()=>{
+    ctx.clearRect(0,0,W,H);
+    const scan=(t*0.12)%(W+200)-100;
+    for(const q of pts){
+      const near=Math.max(0,1-Math.abs(q.x-scan)/120);
+      const a=0.18+q.z*0.35+near*0.6;
+      ctx.fillStyle=near>0.05?`rgba(224,123,57,${a})`:`rgba(122,190,172,${a})`;
+      const r=0.6+q.z*1.3+near*0.8;
+      ctx.fillRect(q.x+Math.sin(t*0.01+q.p)*2, q.y+Math.cos(t*0.008+q.p)*2, r, r);
+    }
+    ctx.strokeStyle='rgba(224,123,57,.25)'; ctx.beginPath(); ctx.moveTo(scan,0); ctx.lineTo(scan,H); ctx.stroke();
+    t++; if(!reduced) requestAnimationFrame(draw);
+  };
+  const ro=new ResizeObserver(size); ro.observe(cv); size(); draw();
+}
+</script>
+</body>
+</html>
