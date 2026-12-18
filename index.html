@@ -694,7 +694,7 @@ const render=async(mine,hitVal)=>{
     const vals=await Promise.all(ALL.map(o=>o[0]===mine&&hitVal!=null?Promise.resolve(hitVal):tget(`${API}/get/${NSP}/${o[0]}`).then(d=>d.value||0).catch(()=>0)));
     const total=vals.reduce((a,b)=>a+b,0)||1,top=Math.max(...vals,1);
     res.innerHTML=ALL.map((o,i)=>`<div class="ck-row${o[0]===mine?' me':''}"><span>${esc(o[0]==='none'?'No cookies':o[1])}</span><span class="bar"><i data-w="${(vals[i]/top*100).toFixed(1)}"></i></span><b>${Math.round(vals[i]/total*100)}%</b></div>`).join('')+
-      `<div class="ck-foot"><span>${vals.reduce((a,b)=>a+b,0).toLocaleString()} votes so far</span><button type="button" id="ck-close">close</button></div>`;
+      `<div class="ck-foot"><span>live results from every visitor</span><button type="button" id="ck-close">close</button></div>`;
     requestAnimationFrame(()=>res.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'));
   }catch(e){res.innerHTML='<div class="ck-foot"><span>The cookie jar is out of reach right now. Your vote still counts in spirit.</span><button type="button" id="ck-close">close</button></div>'}
   const c=$('#ck-close');if(c)c.addEventListener('click',hide);
