@@ -473,7 +473,46 @@
     <p style="margin:26px 0 0;font-family:var(--m);font-size:13px"><a href="Arkesh_Jeeva-Rupan_Resume.pdf" style="color:#140A04">Download résumé (PDF) ↓</a></p>
   </div>
 </section>
-<footer><div class="wrap"><span>© 2026 Arkesh Jeeva-Rupan · hand-built, no frameworks</span></div></footer>
+
+<!-- ===== COOKIE POLL ===== -->
+<style>
+  .ck{position:fixed;left:20px;bottom:20px;z-index:80;width:min(400px,calc(100% - 40px));background:#F7EFE4;color:#2A1A0E;border:2px solid #2A1A0E;box-shadow:6px 6px 0 #2A1A0E;padding:20px 20px 18px;font-family:var(--d);transform:translateY(140%);transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
+  .ck.show{transform:none}
+  .ck-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+  .ck-top svg{flex:0 0 46px;width:46px;height:46px}
+  .ck h3{font-size:1.1rem;margin:2px 0 4px;color:#2A1A0E}
+  .ck p{margin:0;font-size:.92rem;line-height:1.45;color:#5A4030}
+  .ck-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .ck-opts button{font-family:var(--m);font-size:12px;padding:10px 8px;min-height:44px;background:#fff;border:1.5px solid #2A1A0E;color:#2A1A0E;cursor:pointer;text-align:left;transition:background .15s,transform .15s}
+  .ck-opts button:hover{background:#FFD9B8;transform:translate(-1px,-1px)}
+  .ck-opts .rej{grid-column:1/-1;background:none;border-style:dashed;color:#7A5A44;text-align:center}
+  .ck-x{position:absolute;top:8px;right:10px;background:none;border:none;font-size:20px;line-height:1;color:#7A5A44;cursor:pointer;width:32px;height:32px}
+  .ck-res{display:none;margin-top:12px}
+  .ck.done .ck-opts{display:none}.ck.done .ck-res{display:block}
+  .ck-row{display:grid;grid-template-columns:118px 1fr 40px;gap:8px;align-items:center;font-family:var(--m);font-size:11.5px;margin:6px 0}
+  .ck-row .bar{height:12px;background:#EADBC8;border:1px solid #2A1A0E;position:relative;overflow:hidden}
+  .ck-row .bar i{position:absolute;inset:0 auto 0 0;background:#C9772F;width:0;transition:width .8s ease}
+  .ck-row.me .bar i{background:#FF7B3A}
+  .ck-row.me span:first-child{font-weight:600}
+  .ck-row b{text-align:right;font-weight:600}
+  .ck-foot{font-family:var(--m);font-size:11px;color:#7A5A44;margin-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .ck-foot button{background:none;border:none;font:inherit;color:#2A1A0E;text-decoration:underline;cursor:pointer;padding:0}
+  .ck-reopen{background:none;border:none;font:inherit;color:#C9A894;text-decoration:underline;cursor:pointer;padding:0}
+  @media(max-width:480px){.ck{left:10px;bottom:10px;width:calc(100% - 20px)}.ck-row{grid-template-columns:100px 1fr 34px}}
+</style>
+<div class="ck" id="ck" role="dialog" aria-labelledby="ck-h" aria-hidden="true">
+  <button type="button" class="ck-x" id="ck-x" aria-label="Close">×</button>
+  <div class="ck-top">
+    <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3a20 20 0 1020 20 6 6 0 01-7-6 6 6 0 01-6-7 6 6 0 01-7-7z" fill="#D9A066" stroke="#2A1A0E" stroke-width="2"/><circle cx="15" cy="18" r="2.6" fill="#4A2A14"/><circle cx="24" cy="30" r="3" fill="#4A2A14"/><circle cx="14" cy="31" r="2.2" fill="#4A2A14"/><circle cx="31" cy="25" r="2.2" fill="#4A2A14"/><circle cx="22" cy="15" r="1.8" fill="#4A2A14"/></svg>
+    <div>
+      <h3 id="ck-h">This website uses cookies.</h3>
+      <p id="ck-p">Not those ones. The real kind. Which one is your favourite? Every answer goes into a running tally of everyone who's visited.</p>
+    </div>
+  </div>
+  <div class="ck-opts" id="ck-opts"></div>
+  <div class="ck-res" id="ck-res" aria-live="polite"></div>
+</div>
+<footer><div class="wrap"><span>© 2026 Arkesh Jeeva-Rupan · hand-built, no frameworks</span><button type="button" class="ck-reopen" id="ck-reopen">cookie poll results</button></div></footer>
 
 <script>
 {
@@ -634,6 +673,41 @@ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')by(1);if(e.key==='Ar
 }catch(e){console.error(e)}
 
 try{$('#copy').addEventListener('click',async()=>{const l=$('#copy-l');try{await navigator.clipboard.writeText('arkesh.rupan@gmail.com');l.textContent='copied ✓'}catch(e){l.textContent='arkesh.rupan@gmail.com'}setTimeout(()=>{l.textContent='email · click to copy'},2200)})}catch(e){console.error(e)}
+
+/* cookie poll (shared tally via Abacus counting API) */
+try{
+const API='https://abacus.jasoncameron.dev',NSP='arkeshj-github-io-cookies';
+const OPTS=[['choc-chip','Chocolate chip'],['double-choc','Double chocolate'],['oatmeal-raisin','Oatmeal raisin'],['snickerdoodle','Snickerdoodle'],['peanut-butter','Peanut butter'],['white-macadamia','White macadamia']];
+const REJ=['none','Reject all cookies'];
+const ALL=[...OPTS,REJ],box=$('#ck'),res=$('#ck-res'),opts=$('#ck-opts');
+const store={get(){try{return localStorage.getItem('ajCookieVote')}catch(e){return null}},set(v){try{localStorage.setItem('ajCookieVote',v)}catch(e){}}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+opts.innerHTML=OPTS.map(o=>`<button type="button" data-k="${o[0]}">${o[1]}</button>`).join('')+`<button type="button" class="rej" data-k="${REJ[0]}">${REJ[1]}</button>`;
+const quips={'choc-chip':'A classic. Respect.','double-choc':'Twice the chocolate. Correct.','oatmeal-raisin':'Bold. Someone has to defend them.','snickerdoodle':'A person of taste.','peanut-butter':'Strong pick.','white-macadamia':'Fancy. I see you.','none':'Rejecting all cookies? Respectfully, wow.'};
+const tget=(u,ms=5000)=>Promise.race([fetch(u).then(r=>r.ok?r.json():{value:0}),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),ms))]);
+const show=()=>{box.classList.add('show');box.setAttribute('aria-hidden','false')};
+const hide=()=>{box.classList.remove('show');box.setAttribute('aria-hidden','true')};
+const render=async(mine,hitVal)=>{
+  box.classList.add('done');$('#ck-h').textContent=quips[mine]||'Thanks for voting.';$('#ck-p').textContent="Here's what everyone else picked so far:";
+  res.innerHTML='<div class="ck-foot">Counting cookies…</div>';
+  try{
+    const vals=await Promise.all(ALL.map(o=>o[0]===mine&&hitVal!=null?Promise.resolve(hitVal):tget(`${API}/get/${NSP}/${o[0]}`).then(d=>d.value||0).catch(()=>0)));
+    const total=vals.reduce((a,b)=>a+b,0)||1,top=Math.max(...vals,1);
+    res.innerHTML=ALL.map((o,i)=>`<div class="ck-row${o[0]===mine?' me':''}"><span>${esc(o[0]==='none'?'No cookies':o[1])}</span><span class="bar"><i data-w="${(vals[i]/top*100).toFixed(1)}"></i></span><b>${Math.round(vals[i]/total*100)}%</b></div>`).join('')+
+      `<div class="ck-foot"><span>${vals.reduce((a,b)=>a+b,0).toLocaleString()} votes so far</span><button type="button" id="ck-close">close</button></div>`;
+    requestAnimationFrame(()=>res.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'));
+  }catch(e){res.innerHTML='<div class="ck-foot"><span>The cookie jar is out of reach right now. Your vote still counts in spirit.</span><button type="button" id="ck-close">close</button></div>'}
+  const c=$('#ck-close');if(c)c.addEventListener('click',hide);
+};
+opts.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;store.set(k);
+  let v=null;try{v=(await tget(`${API}/hit/${NSP}/${k}`)).value}catch(err){}
+  render(k,v)});
+$('#ck-x').addEventListener('click',()=>{hide();if(!store.get())store.set('dismissed')});
+$('#ck-reopen').addEventListener('click',()=>{const m=store.get();if(m&&m!=='dismissed')render(m,null);show()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('show'))hide()});
+if(!store.get())setTimeout(show,1400);
+}catch(e){console.error(e)}
+
 }
 </script>
 </body>
